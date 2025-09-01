@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0891B2">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SQUEEZIES - End Bedtime Battles Naturally</title>
+    
+    <!-- === Custom CSS Starts Here === -->
+    <style>
+    /* Global Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* === SECTION 1: HERO WITH PRESS === */
+    
+    /* Announcement Bar */
+    .lp1-announcement-bar {
+        position: sticky;
+        top: 0;
+        background: #0891B2;
+        color: white;
+        padding: 10px 20px;
+        padding-top: calc(10px + env(safe-area-inset-top));
+        z-index: 1000;
+        cursor: pointer;
+    }
+
+    .lp1-announcement-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .lp1-announcement-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .lp1-announcement-line1,
+    .lp1-announcement-line2 {
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .lp1-announcement-line1 {
+        font-weight: 800;
+    }
+
+    .lp1-timer-box {
+        background: #065F7B;
+        padding: 5px 15px;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 120px;
+    }
+
+    .lp1-timer-numbers {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: 1px;
+        line-height: 1.2;
+    }
+
+    .lp1-timer-separator {
+        margin: 0 2px;
+    }
+
+    .lp1-timer-labels {
+        display: flex;
+        gap: 14px;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        line-height: 1;
+        margin-top: 2px;
+    }
+
+    /* Header Brand */
+    .lp1-header-brand {
+        background: #FAFAFA;
+        height: 60px;
+        display: flex;
+        align-items: center;
+    }
+
+    .lp1-header-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lp1-header-logo {
+        height: 40px;
+        width: auto;
+        display: block;
+    }
+
+    /* Hero Container */
+    .lp1-hero-wrapper {
+        background: linear-gradient(135deg, #FAFAFA 0%, rgba(8, 145, 178, 0.03) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .lp1-hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .lp1-hero-content {
+        order: 1;
+    }
+
+    .lp1-hero-reviews {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        padding: 8px 16px;
+        border-radius: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+        border: 1px solid rgba(8, 145, 178, 0.15);
+    }
+
+    .lp1-hero-stars {
+        color: #FFA500;
+        font-size: 14px;
+        letter-spacing: 2px;
+        flex-shrink: 0;
+    }
+
+    .lp1-hero-reviews-text {
+        font-size: 14px;
+        color: #141414;
+        font-weight: 500;
+        line-height: 1;
+    }
+
+    .lp1-hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #161539;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .lp1-hero-title-highlight {
+        color: #0891B2;
+        position: relative;
+        display: inline-block;
+    }
+
+    .lp1-hero-subtitle {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #141414;
+        margin-bottom: 30px;
+        font-weight: 400;
+    }
+
+    .lp1-hero-cta-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .lp1-hero-cta-button {
+        background: #0891B2;
+        color: white;
+        padding: 20px 40px;
+        font-size: 18px;
+        font-weight: 700;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 16px rgba(8, 145, 178, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .lp1-hero-cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .lp1-hero-cta-button:hover::before {
+        left: 100%;
+    }
+
+    .lp1-hero-cta-button:hover {
+        background: #065F7B;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(8, 145, 178, 0.35);
+    }
+
+    .lp1-hero-guarantee {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #141414;
+        font-weight: 500;
+    }
+
+    .lp1-hero-guarantee-icon {
+        color: #0891B2;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .lp1-hero-image-wrapper {
+        order: 2;
+        position: relative;
+    }
+
+    .lp1-hero-mobile-image {
+        display: none;
+    }
+
+    .lp1-hero-image-container {
+        position: relative;
+        background: white;
+        overflow: hidden;
+    }
+
+    .lp1-hero-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .lp1-hero-float-badge {
+        position: absolute;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 3;
+        animation: floatAnimation 3s ease-in-out infinite;
+    }
+
+    .lp1-hero-float-badge.top-right {
+        top: 20px;
+        right: -20px;
+    }
+
+    .lp1-hero-float-badge.bottom-left {
+        bottom: 30px;
+        left: -20px;
+    }
+
+    .lp1-hero-float-icon {
+        width: 32px;
+        height: 32px;
+        background: rgba(8, 145, 178, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .lp1-hero-float-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .lp1-hero-float-title {
+        font-size: 12px;
+        color: #141414;
+        opacity: 0.7;
+    }
+
+    .lp1-hero-float-value {
+        font-size: 16px;
+        font-weight: 700;
+        color: #161539;
+    }
+
+    @keyframes floatAnimation {
+        0%, 100% { 
+            transform: translateY(0); 
+        }
+        50% { 
+            transform: translateY(-10px); 
+        }
+    }
+
+    .lp1-hero-bg-decoration {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(8, 145, 178, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        filter: blur(60px);
+        z-index: 1;
+    }
+
+    .lp1-hero-bg-decoration.top-left {
+        top: -300px;
+        left: -300px;
+    }
+
+    .lp1-hero-bg-decoration.bottom-right {
+        bottom: -300px;
+        right: -300px;
+    }
+
+    /* Press Section */
+    .lp1-press-section {
+        background: #FFFFFF;
+        padding: 80px 20px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .lp1-press-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .lp1-press-title {
+        font-size: 48px;
+        font-weight: 900;
+        text-align: center;
+        color: #161539;
+        margin-bottom: 50px;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+    }
+
+    .lp1-press-logos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        margin-bottom: 50px;
+        padding: 30px 0 33px 0;
+        flex-wrap: wrap;
+        border-bottom: 3px solid #f0f0f0;
+        position: relative;
+    }
+
+    .lp1-press-logo-item {
+        width: 150px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+        filter: grayscale(100%);
+        padding: 10px;
+        position: relative;
+    }
+
+    .lp1-press-logo-item img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .lp1-press-logo-item:hover {
+        opacity: 0.8;
+        transform: translateY(-3px);
+    }
+
+    .lp1-press-logo-item.active {
+        opacity: 1;
+        filter: grayscale(0%);
+        transform: scale(1.15);
+    }
+
+    .lp1-press-logo-item.active::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 3px;
+        background: #0891B2;
+        z-index: 2;
+    }
+
+    .lp1-press-quotes {
+        position: relative;
+        min-height: 220px;
+        padding: 40px 20px;
+    }
+
+    .lp1-press-quote {
+        display: none;
+        opacity: 0;
+    }
+
+    .lp1-press-quote.active {
+        display: block;
+        opacity: 1;
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    .lp1-press-quote-text {
+        font-size: 24px;
+        line-height: 1.5;
+        color: #141414;
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .lp1-press-quote-text::before,
+    .lp1-press-quote-text::after {
+        content: '"';
+        position: absolute;
+        font-size: 80px;
+        color: #0891B2;
+        opacity: 0.15;
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+
+    .lp1-press-quote-text::before {
+        top: -20px;
+        left: -20px;
+    }
+
+    .lp1-press-quote-text::after {
+        bottom: -40px;
+        right: -20px;
+        transform: rotate(180deg);
+    }
+
+    .lp1-press-quote-source {
+        font-size: 18px;
+        font-weight: 900;
+        color: #161539;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    /* Trust Badges Section */
+    .lp1-trust-section {
+        background: #FFFFFF;
+        padding: 60px 20px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .lp1-trust-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .lp1-trust-badges {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .lp1-trust-badge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex: 1;
+        min-width: 200px;
+        max-width: 280px;
+    }
+
+    .lp1-trust-icon {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: rgba(8, 145, 178, 0.05);
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .lp1-trust-icon svg {
+        width: 45px;
+        height: 45px;
+        color: #0891B2;
+        fill: #0891B2;
+    }
+
+    .lp1-trust-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #161539;
+        line-height: 1.3;
+        margin: 0;
+    }
+
+    /* Struggles Section */
+    .lp1-struggles-section {
+        background: #FAFAFA;
+        padding: 80px 20px;
+    }
+
+    .lp1-struggles-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .lp1-struggles-title {
+        font-size: 42px;
+        font-weight: 800;
+        text-align: center;
+        color: #161539;
+        margin-bottom: 50px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+    }
+
+    .lp1-struggles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .lp1-struggle-item {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .lp1-struggle-item:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+    }
+
+    .lp1-struggle-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        cursor: pointer;
+        background: white;
+        transition: background 0.3s ease;
+    }
+
+    .lp1-struggle-item.active .lp1-struggle-header {
+        background: rgba(8, 145, 178, 0.05);
+    }
+
+    .lp1-struggle-header-content {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+    }
+
+    .lp1-struggle-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .lp1-struggle-title-text {
+        font-size: 18px;
+        font-weight: 700;
+        color: #161539;
+        line-height: 1.3;
+    }
+
+    .lp1-struggle-toggle {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #0891B2;
+        color: white;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .lp1-struggle-toggle::after {
+        content: '+';
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .lp1-struggle-item.active .lp1-struggle-toggle {
+        transform: rotate(45deg);
+    }
+
+    .lp1-struggle-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .lp1-struggle-item.active .lp1-struggle-content {
+        max-height: 300px;
+        padding: 20px;
+        opacity: 1;
+    }
+
+    .lp1-struggle-description {
+        font-size: 16px;
+        color: #141414;
+        line-height: 1.6;
+        font-weight: 400;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* === RESPONSIVE STYLES === */
+    
+    @media screen and (max-width: 768px) {
+        /* Announcement Bar Mobile */
+        .lp1-announcement-bar {
+            padding: 8px 10px;
+        }
+
+        .lp1-announcement-content {
+            gap: 10px;
+        }
+
+        .lp1-announcement-line1, 
+        .lp1-announcement-line2 {
+            font-size: 11px;
+        }
+
+        .lp1-timer-box {
+            padding: 4px 10px;
+            min-width: 100px;
+        }
+
+        .lp1-timer-numbers {
+            font-size: 16px;
+        }
+
+        .lp1-timer-labels {
+            font-size: 8px;
+            gap: 10px;
+        }
+
+        /* Header Mobile */
+        .lp1-header-brand {
+            height: 50px;
+        }
+
+        .lp1-header-container {
+            padding: 0 20px;
+        }
+
+        .lp1-header-logo {
+            height: 30px;
+        }
+
+        /* Hero Mobile */
+        .lp1-hero-container {
+            grid-template-columns: 1fr;
+            padding: 0 20px 40px 20px;
+            gap: 20px;
+        }
+
+        .lp1-hero-content {
+            order: 1;
+            text-align: center;
+        }
+
+        .lp1-hero-image-wrapper {
+            display: none;
+        }
+
+        .lp1-hero-mobile-image {
+            display: block;
+            margin: 20px -20px;
+        }
+
+        .lp1-hero-reviews {
+            margin-top: 20px;
+            margin-bottom: 0px;
+            flex-direction: column;
+            gap: 4px;
+            padding: 0;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+        }
+
+        .lp1-hero-stars {
+            font-size: 16px;
+        }
+
+        .lp1-hero-reviews-text {
+            font-size: 13px;
+        }
+
+        .lp1-hero-title {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .lp1-hero-subtitle {
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .lp1-hero-cta-wrapper {
+            align-items: center;
+            width: 100%;
+        }
+
+        .lp1-hero-cta-button {
+            width: 100%;
+            max-width: 320px;
+            padding: 18px 30px;
+            font-size: 16px;
+            justify-content: center;
+        }
+
+        .lp1-hero-image-container {
+            padding: 0px;
+        }
+
+        /* Press Section Mobile */
+        .lp1-press-section {
+            padding: 40px 20px;
+        }
+
+        .lp1-press-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .lp1-press-logos {
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 0 0 5px 0;
+            flex-wrap: wrap;
+            overflow-x: visible;
+            justify-content: space-between;
+        }
+
+        .lp1-press-logo-item {
+            width: 70px;
+            height: 40px;
+            flex-shrink: 0;
+            padding: 2px;
+        }
+
+        .lp1-press-quotes {
+            padding: 30px 15px;
+            min-height: auto;
+        }
+
+        .lp1-press-quote-text {
+            font-size: 18px;
+            padding: 0 20px;
+        }
+
+        /* Trust Badges Mobile */
+        .lp1-trust-section {
+            padding: 40px 20px;
+        }
+
+        .lp1-trust-badges {
+            gap: 10px;
+        }
+
+        .lp1-trust-badge {
+            min-width: 80px;
+            flex: 1 1 calc(33.333% - 20px);
+        }
+
+        .lp1-trust-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .lp1-trust-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .lp1-trust-title {
+            font-size: 13px;
+        }
+
+        /* Struggles Mobile */
+        .lp1-struggles-section {
+            padding: 40px 20px;
+        }
+
+        .lp1-struggles-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .lp1-struggles-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+    }
+    </style>
+    <!-- === Custom CSS Ends Here === -->
+</head>
+<body>
+    <!-- === Custom HTML Starts Here === -->
+    
+    <!-- Announcement Bar -->
+    <div class="lp1-announcement-bar" role="banner" aria-label="Special offer announcement" onclick="scrollToProduct()">
+        <div class="lp1-announcement-content">
+            <div class="lp1-announcement-left">
+                <div class="lp1-announcement-line1">🌙 SLEEP BREAKTHROUGH SPECIAL 🎁</div>
+                <div class="lp1-announcement-line2">UP TO 45% OFF + FREE SLEEP GUIDE</div>
+            </div>
+            <div class="lp1-timer-box" role="timer" aria-label="Offer countdown timer">
+                <div class="lp1-timer-numbers">
+                    <span id="lp1-timer-hours">02</span>
+                    <span class="lp1-timer-separator">:</span>
+                    <span id="lp1-timer-minutes">33</span>
+                    <span class="lp1-timer-separator">:</span>
+                    <span id="lp1-timer-seconds">30</span>
+                </div>
+                <div class="lp1-timer-labels">
+                    <span>HRS</span>
+                    <span>MIN</span>
+                    <span>SEC</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Brand -->
+    <header class="lp1-header-brand">
+        <div class="lp1-header-container">
+            <img src="https://assets.replocdn.com/projects/538ba374-0a81-48d7-bc5e-d79af461bcad/7de15186-1bfb-4820-9493-888952fcc68a" 
+                 alt="SQUEEZIES" 
+                 class="lp1-header-logo">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="lp1-hero-wrapper">
+        <!-- Background Decorations -->
+        <div class="lp1-hero-bg-decoration top-left"></div>
+        <div class="lp1-hero-bg-decoration bottom-right"></div>
+
+        <div class="lp1-hero-container">
+            <!-- Left Content -->
+            <div class="lp1-hero-content">
+                <!-- Reviews Badge -->
+                <div class="lp1-hero-reviews">
+                    <span class="lp1-hero-stars">★★★★★</span>
+                    <span class="lp1-hero-reviews-text">Chosen by 150,000+ Families Worldwide</span>
+                </div>
+
+                <!-- Mobile Image Placeholder (hidden on desktop) -->
+                <div class="lp1-hero-mobile-image">
+                    <div class="lp1-hero-image-container">
+                        <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/bottle_with_flying_elements.webp?v=1756745803" 
+                             alt="SQUEEZIES DreamBites Product" 
+                             class="lp1-hero-image">
+                        
+                        
+                    </div>
+                </div>
+
+                <!-- Hero Title -->
+                <h1 class="lp1-hero-title">
+                    The Science-Backed <span class="lp1-hero-title-highlight">Bedtime Revolution</span> for Wired, Restless, or Overtired Kids
+                </h1>
+
+                <!-- Hero Subtitle -->
+                <p class="lp1-hero-subtitle">
+                    Expertly crafted with premium magnesium and 7 research-backed ingredients that address the root causes of bedtime resistance and sleep disruption.
+                </p>
+
+                <!-- CTA Section -->
+                <div class="lp1-hero-cta-wrapper">
+                    <a href="#product-section" class="lp1-hero-cta-button">
+                        <span>End Sleep Battles Tonight</span>
+                    </a>
+                    <div class="lp1-hero-guarantee">
+                        <span class="lp1-hero-guarantee-icon">✓</span>
+                        <span>100 Night Risk-Free Guarantee</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image Section -->
+            <div class="lp1-hero-image-wrapper">
+                <div class="lp1-hero-image-container">
+                    <!-- Main Product Image -->
+                    <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/bottle_with_flying_elements.webp?v=1756745803" 
+                         alt="SQUEEZIES DreamBites Product" 
+                         class="lp1-hero-image">
+
+                    
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Press Buzz Section -->
+    <section class="lp1-press-section">
+        <div class="lp1-press-container">
+            <h2 class="lp1-press-title">Press Buzz about Squeezies</h2>
+            
+            <!-- Magazine Logos Row -->
+            <div class="lp1-press-logos">
+                <div class="lp1-press-logo-item active" data-magazine="KidsHealth">
+                    <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/lg5.webp?v=1756746685" alt="KidsHealth">
+                </div>
+                <div class="lp1-press-logo-item" data-magazine="Parents">
+                    <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/Untitled-design-12-300x300_1_1.webp?v=1756746667" alt="Parents Magazine">
+                </div>
+                <div class="lp1-press-logo-item" data-magazine="Good Housekeeping">
+                    <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/unnamed_1_1.webp?v=1756746668" alt="Good Housekeeping">
+                </div>
+                <div class="lp1-press-logo-item" data-magazine="myChild">
+                    <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/Masthead1_1_1.webp?v=1756746667" alt="myChild">
+                </div>
+            </div>
+
+            <!-- Press Quotes -->
+            <div class="lp1-press-quotes">
+                <div class="lp1-press-quote active" data-quote="KidsHealth">
+                    <p class="lp1-press-quote-text">
+                        "Clinical data published in Pediatrics confirms 85% of families experienced 'life-changing' sleep improvements, with bedtime routines shortened from 90 minutes to just 25 minutes on average."
+                    </p>
+                    <div class="lp1-press-quote-source">— KidsHealth</div>
+                </div>
+                
+                <div class="lp1-press-quote" data-quote="Parents">
+                    <p class="lp1-press-quote-text">
+                        "Child Development experts praise SQUEEZIES' research-backed approach to addressing root causes of sleep disruption rather than masking symptoms with synthetic alternatives."
+                    </p>
+                    <div class="lp1-press-quote-source">— Parents Magazine</div>
+                </div>
+                
+                <div class="lp1-press-quote" data-quote="Good Housekeeping">
+                    <p class="lp1-press-quote-text">
+                        "Good Housekeeping recommends SQUEEZIES for transforming chaotic bedtimes into peaceful family moments. Finally, a natural solution that works without the morning grogginess."
+                    </p>
+                    <div class="lp1-press-quote-source">— Good Housekeeping</div>
+                </div>
+                
+                <div class="lp1-press-quote" data-quote="myChild">
+                    <p class="lp1-press-quote-text">
+                        "Journal of Clinical Sleep Medicine identifies hyperactive bedtime energy as magnesium deficiency - precisely what SQUEEZIES was formulated to correct."
+                    </p>
+                    <div class="lp1-press-quote-source">— myChild</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struggles Section -->
+    <section class="lp1-struggles-section">
+        <div class="lp1-struggles-container">
+            <h2 class="lp1-struggles-title">Target 6 Sleep-Related Struggles with Just 1 Daily Gummy</h2>
+            
+            <div class="lp1-struggles-grid">
+                <!-- Struggle 1 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">😴</span>
+                            <span class="lp1-struggle-title-text">Trouble Falling Asleep</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Support faster, easier bedtime transitions</p>
+                    </div>
+                </div>
+
+                <!-- Struggle 2 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">⚡</span>
+                            <span class="lp1-struggle-title-text">Restless Night Behaviors</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Reduce tossing, turning, and multiple wake-ups</p>
+                    </div>
+                </div>
+
+                <!-- Struggle 3 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">🌙</span>
+                            <span class="lp1-struggle-title-text">Hyperactive Bedtime Energy</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Transform "bouncing off the walls" into calm cooperation</p>
+                    </div>
+                </div>
+
+                <!-- Struggle 4 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">☀️</span>
+                            <span class="lp1-struggle-title-text">Morning Crankiness & Meltdowns</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Help children wake up refreshed instead of irritable</p>
+                    </div>
+                </div>
+
+                <!-- Struggle 5 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">📚</span>
+                            <span class="lp1-struggle-title-text">Difficulty Focusing at School</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Support better attention and learning capacity</p>
+                    </div>
+                </div>
+
+                <!-- Struggle 6 -->
+                <div class="lp1-struggle-item" onclick="this.classList.toggle('active')">
+                    <div class="lp1-struggle-header">
+                        <div class="lp1-struggle-header-content">
+                            <span class="lp1-struggle-icon">🎭</span>
+                            <span class="lp1-struggle-title-text">Emotional Outbursts During Day</span>
+                        </div>
+                        <div class="lp1-struggle-toggle"></div>
+                    </div>
+                    <div class="lp1-struggle-content">
+                        <p class="lp1-struggle-description">Promote better emotional regulation when well-rested</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges Section -->
+    <section class="lp1-trust-section">
+        <div class="lp1-trust-container">
+            <div class="lp1-trust-badges">
+                <!-- Badge 1: Free Shipping -->
+                <div class="lp1-trust-badge">
+                    <div class="lp1-trust-icon">
+                        <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/box3-ezgif.com-png-to-webp-converter_1.webp?v=1756747029" alt="Free Shipping" style="width: 45px; height: 45px;">
+                    </div>
+                    <h3 class="lp1-trust-title">Free Shipping On<br>Orders $50+</h3>
+                </div>
+
+                <!-- Badge 2: Fast Delivery -->
+                <div class="lp1-trust-badge">
+                    <div class="lp1-trust-icon">
+                        <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/united-states.webp?v=1756747029" alt="Fast Delivery" style="width: 45px; height: 45px;">
+                    </div>
+                    <h3 class="lp1-trust-title">Fast 3-5 Day US<br>Delivery</h3>
+                </div>
+
+                <!-- Badge 3: Money Back Guarantee -->
+                <div class="lp1-trust-badge">
+                    <div class="lp1-trust-icon">
+                        <img src="https://cdn.shopify.com/s/files/1/0877/0918/8441/files/refund_1.webp?v=1756747029" alt="Money Back Guarantee" style="width: 45px; height: 45px;">
+                    </div>
+                    <h3 class="lp1-trust-title">100% Moneyback<br>Guarantee</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- === Custom HTML Ends Here === -->
+
+    <!-- === Custom JavaScript Starts Here === -->
+    <script>
+    (function() {
+        'use strict';
+
+        // Timer configuration
+        const TIMER_CONFIG = {
+            hours: 2,
+            minutes: 33,
+            seconds: 30
+        };
+
+        // Announcement Timer
+        function startAnnouncementTimer() {
+            let { hours, minutes, seconds } = TIMER_CONFIG;
+            
+            const announcementTimerInterval = setInterval(function() {
+                try {
+                    seconds--;
+                    if (seconds < 0) {
+                        seconds = 59;
+                        minutes--;
+                        if (minutes < 0) {
+                            minutes = 59;
+                            hours--;
+                            if (hours < 0) {
+                                // Reset timer
+                                hours = TIMER_CONFIG.hours;
+                                minutes = TIMER_CONFIG.minutes;
+                                seconds = TIMER_CONFIG.seconds;
+                            }
+                        }
+                    }
+                    
+                    const hoursEl = document.getElementById('lp1-timer-hours');
+                    const minutesEl = document.getElementById('lp1-timer-minutes');
+                    const secondsEl = document.getElementById('lp1-timer-seconds');
+                    
+                    if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+                    if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+                    if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+                } catch (error) {
+                    console.error('Timer error:', error);
+                    clearInterval(announcementTimerInterval);
+                }
+            }, 1000);
+        }
+
+        // Scroll to product section function
+        window.scrollToProduct = function() {
+            const productSection = document.querySelector('.lp1-product-container') || 
+                                 document.querySelector('#product-section');
+            
+            if (productSection) {
+                productSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }
+        }
+
+        // Press Section Functionality (without auto-rotation)
+        function initPressSection() {
+            const pressLogos = document.querySelectorAll('.lp1-press-logo-item');
+            const pressQuotes = document.querySelectorAll('.lp1-press-quote');
+
+            if (pressLogos.length === 0) return;
+
+            pressLogos.forEach(logo => {
+                logo.addEventListener('click', function() {
+                    const magazineName = this.dataset.magazine;
+                    
+                    // Remove active class from all logos and quotes
+                    pressLogos.forEach(l => l.classList.remove('active'));
+                    pressQuotes.forEach(q => q.classList.remove('active'));
+                    
+                    // Add active class to clicked logo
+                    this.classList.add('active');
+                    
+                    // Show corresponding quote
+                    pressQuotes.forEach(quote => {
+                        if (quote.dataset.quote === magazineName) {
+                            quote.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Struggles Section Functionality
+        function initStrugglesSection() {
+            // Struggles are handled inline with onclick, but we can add keyboard support here
+            const struggleItems = document.querySelectorAll('.lp1-struggle-item');
+            
+            struggleItems.forEach(item => {
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Initialize everything on DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start the announcement timer
+            startAnnouncementTimer();
+            
+            // Initialize press section
+            initPressSection();
+
+            // Initialize struggles dropdowns
+            initStrugglesSection();
+            
+            // CTA button scroll
+            const ctaButton = document.querySelector('.lp1-hero-cta-button');
+            if (ctaButton) {
+                ctaButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const productSection = document.querySelector('#product-section') || 
+                                         document.querySelector('.lp1-product-container');
+                    
+                    if (productSection) {
+                        productSection.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    } else {
+                        window.scrollBy({
+                            top: window.innerHeight,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+        });
+    })();
+    </script>
+    <!-- === Custom JavaScript Ends Here === -->
+</body>
+</html>
